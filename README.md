@@ -1,49 +1,48 @@
-# Azer Rafiyev — Portfolio
+# AZER OS — J.A.R.V.I.S. Portfolio · v2.6
 
-Personal portfolio of **Azer Rafiyev**, a Full-Stack Developer from Azerbaijan.
-Built with **Next.js (App Router)** and React.
+Interactive AI-operating-system portfolio of **Azer Rafiyev** — Frontend Developer & React Specialist.
+Inspired by Iron Man's J.A.R.V.I.S. HUD: cinematic boot sequence, holographic rings, Three.js particle
+void, smooth camera-like scrolling and synthesized UI sounds.
 
-## Features
+## Stack
 
-- ⚡ Next.js 15 + React 19 (App Router, component-based)
-- 🌗 Light / Dark mode toggle (in the navbar) — remembers your choice and respects your system theme
-- 📱 Fully responsive (mobile, tablet, desktop)
-- 🧩 Sections: About, Resume, Portfolio, Contact
-- 💼 Dedicated experience & project entries for **Neysoft** (ERP system) and **GreenProject** (corporate website)
+React 19 · TypeScript · Vite · Three.js / React Three Fiber · Framer Motion · GSAP · Tailwind CSS v4 · Lenis · Web Audio API
 
-## Getting started
+## Run
 
 ```bash
-npm install      # install dependencies
-npm run dev      # start the dev server → http://localhost:3000
-npm run build    # production build
-npm run start    # run the production build
-```
-
-## Project structure
-
-```
-app/
-  layout.jsx      # root layout, fonts, ionicons, theme init script
-  page.jsx        # home page
-  globals.css     # all styles + light/dark theme variables
-components/
-  PortfolioApp.jsx  # page/tab orchestration
-  Sidebar.jsx       # profile card + contacts + socials
-  Navbar.jsx        # navigation + theme toggle
-  ThemeToggle.jsx   # light/dark switch
-  About.jsx / Resume.jsx / Portfolio.jsx / Contact.jsx
-lib/
-  data.js         # all content (profile, skills, experience, projects…)
-public/           # project images and SVG placeholders
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # typecheck + production build → dist/
 ```
 
 ## Editing content
 
-Almost everything is data-driven — update `lib/data.js` to change your bio,
-skills, experience, education, languages, or projects. No component edits needed.
+All personal data lives in **`src/data/portfolio.ts`** — profile, skills (with the estimated
+years/projects shown on hover), projects, timeline, certificates and languages. Every section reads
+from that single file.
 
-## Deploy
+## Optional ambience video
 
-Deploys to [Vercel](https://vercel.com) out of the box: import the repo and
-Vercel auto-detects Next.js.
+Drop a compressed looping video at **`public/bg-loop.mp4`** (dark sci-fi lab / server room /
+energy core). It fades in automatically behind the Three.js scene, blurred and darkened. If the file
+is absent, the animated gradient + particle background covers it — nothing breaks.
+
+## Structure
+
+```
+src/
+  data/portfolio.ts        ← single source of truth (edit me)
+  lib/sound.ts             ← WebAudio-synthesized UI sfx + mute persistence
+  lib/scroll.ts            ← Lenis smooth-scroll singleton
+  components/
+    BootSequence.tsx       ← typing boot → ACCESS GRANTED → zoom transition
+    Background3D.tsx       ← R3F particles, dust, streaks, holographic grid
+    HoloRing.tsx           ← layered rotating SVG HUD rings
+    Cursor.tsx             ← dual-layer glowing cursor + click bursts
+    TopBar.tsx / NavPanel.tsx
+    ProjectModal.tsx       ← fullscreen mission-file presentation
+    sections/              ← Hero · About · Skills · Projects · Experience · Certificates · Contact
+```
+
+Sounds are generated at runtime (no audio assets) and respect the mute toggle in the top bar.
