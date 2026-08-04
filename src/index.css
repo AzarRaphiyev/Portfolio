@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #020308;
+  --color-cyan: #00d9ff;
+  --color-skyline: #3aa9ff;
+  --color-ember: #ff8a00;
+  --color-mint: #00ffb2;
+  --color-amber: #ffc857;
+  --color-alert: #ff4d6d;
+
+  --font-display: "Orbitron", ui-sans-serif, sans-serif;
+  --font-body: "Rajdhani", ui-sans-serif, sans-serif;
+  --font-hud: "Share Tech Mono", ui-monospace, monospace;
+
+  --animate-spin-slow: spin 42s linear infinite;
+  --animate-spin-slower: spin 90s linear infinite;
+  --animate-spin-rev: spin-rev 60s linear infinite;
+  --animate-blink: blink 2.4s ease-in-out infinite;
+  --animate-pulse-core: pulse-core 3.2s ease-in-out infinite;
+
+  @keyframes spin-rev {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.15; }
+  }
+  @keyframes pulse-core {
+    0%, 100% { opacity: 0.55; transform: scale(0.97); }
+    50% { opacity: 1; transform: scale(1.03); }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-void);
+}
+
+body {
+  background: var(--color-void);
+  color: #dbeafe;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(0, 217, 255, 0.3);
+  color: #fff;
+}
+
+/* thin holographic scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #020308; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 217, 255, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 217, 255, 0.5); }
+
+/* custom cursor replaces the native one on precise pointers only */
+@media (pointer: fine) {
+  html.os-cursor, html.os-cursor * { cursor: none !important; }
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.75), 0 0 32px rgba(0, 217, 255, 0.35);
+}
+
+@utility text-glow-soft {
+  text-shadow: 0 0 14px rgba(0, 217, 255, 0.4);
+}
+
+@utility ring-glow {
+  box-shadow: 0 0 18px rgba(0, 217, 255, 0.25), inset 0 0 18px rgba(0, 217, 255, 0.06);
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 217, 255, 0.012) 3px,
+    rgba(0, 217, 255, 0.012) 4px
+  );
+}
+
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(1, 2, 6, 0.85) 100%);
+}
+
+.hud-label {
+  font-family: var(--font-hud);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* sweeping shine used on cards */
+.shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 55%;
+  height: 220%;
+  transform: rotate(22deg) translateX(0);
+  background: linear-gradient(90deg, transparent, rgba(180, 235, 255, 0.09), transparent);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .shine::after {
+  transform: rotate(22deg) translateX(420%);
+}
+
+/* boot caret */
+.caret::after {
+  content: "▌";
+  animation: blink 0.8s steps(1) infinite;
+  color: var(--color-cyan);
+}
