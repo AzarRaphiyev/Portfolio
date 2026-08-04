@@ -194,7 +194,7 @@ export const projects: Project[] = [
     id: "greenproject",
     title: "GreenProject",
     category: "Full-Stack",
-    image: "/greenproject.svg",
+    image: "/greenproject.png",
     url: "https://www.greenproject.az/",
     github: GH,
     stack: ["React", "Next.js", "Tailwind"],
