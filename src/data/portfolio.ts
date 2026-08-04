@@ -177,7 +177,7 @@ export const projects: Project[] = [
     title: "Neysoft ERP",
     category: "Full-Stack",
     image: "/neysoft.svg",
-    url: null,
+    url: "https://neypos.com.az/login",
     github: GH,
     stack: ["React", "Node.js", "Express", "PostgreSQL"],
     description:
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     title: "GreenProject",
     category: "Full-Stack",
     image: "/greenproject.svg",
-    url: null,
+    url: "https://www.greenproject.az/",
     github: GH,
     stack: ["React", "Next.js", "Tailwind"],
     description:
